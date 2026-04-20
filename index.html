@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spiloversigt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div class="page-bg"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <span>Spilcaféen</span>
+    </div>
+
+    <nav class="nav">
+      <a href="#">Forside</a>
+      <a href="#">Nye spil</a>
+      <a href="#">Kategorier</a>
+      <a href="#">Lokationer</a>
+    </nav>
+
+    <div class="topbar-actions">
+      <button class="ghost-btn">Log ind</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">Spilcaféen Spiloversigt</span>
+        <h1>VORES<br><span>SPILOVERSIGT</span></h1>
+        <p>
+          Se hele vores samling af brætspil. Find det perfekte spil til din gruppe
+          med antal spillere, spilletid og aldersanbefaling — pakket ind i en
+          lys, moderne streaming-lignende oplevelse.
+        </p>
+
+        <div class="hero-meta">
+          <div class="meta-pill">🎲 1.330 spil i alt</div>
+          <div class="meta-pill">📅 Opdateret: 15. apr. 2026, 13.04</div>
+        </div>
+
+        <div class="hero-actions">
+          <button class="primary-btn">Udforsk samlingen</button>
+          <button class="secondary-btn">Se nye spil</button>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="hero-glow"></div>
+        <img
+          src="https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=1200&q=80"
+          alt="Brætspil"
+        />
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="filters">
+        <select id="locationFilter">
+          <option value="all">Alle lokationer</option>
+          <option value="Aarhus">Aarhus</option>
+          <option value="Aalborg">Aalborg</option>
+          <option value="Odense">Odense</option>
+          <option value="Kolding">Kolding</option>
+        </select>
+
+        <select id="playersFilter">
+          <option value="all">Antal spillere</option>
+          <option value="2">2+</option>
+          <option value="4">4+</option>
+          <option value="6">6+</option>
+        </select>
+
+        <select id="timeFilter">
+          <option value="all">Ingen præference</option>
+          <option value="20">Op til 20 min</option>
+          <option value="40">Op til 40 min</option>
+          <option value="60">Op til 60 min</option>
+        </select>
+      </div>
+
+      <div class="search-wrap">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Søg efter et spil... (f.eks. Catan, Azul)"
+        />
+      </div>
+    </section>
+
+    <section class="section-header">
+      <div>
+        <span class="section-kicker">Opdag noget nyt</span>
+        <h2>NYE SPIL</h2>
+      </div>
+
+      <div class="section-tools">
+        <select id="sortFilter">
+          <option value="name">Alfabetisk</option>
+          <option value="rating">Højeste rating</option>
+          <option value="year">Nyeste årstal</option>
+          <option value="time">Kortest spilletid</option>
+        </select>
+        <div class="results-pill"><span id="resultCount">0</span> spil fundet</div>
+      </div>
+    </section>
+
+    <section class="games-grid" id="gamesGrid"></section>
+  </main>
+
+  <template id="gameCardTemplate">
+    <article class="game-card">
+      <div class="card-image-wrap">
+        <span class="new-badge">Ny</span>
+        <img class="card-image" src="" alt="" />
+        <div class="image-overlay"></div>
+
+        <div class="card-top-tags">
+          <span class="score-tag"></span>
+          <span class="year-tag"></span>
+        </div>
+      </div>
+
+      <div class="card-content">
+        <h3 class="game-title"></h3>
+
+        <div class="specs">
+          <span class="spec players"></span>
+          <span class="spec time"></span>
+          <span class="spec age"></span>
+        </div>
+
+        <details class="description">
+          <summary>Vis beskrivelse</summary>
+          <p class="game-description"></p>
+        </details>
+
+        <div class="locations"></div>
+
+        <div class="card-actions">
+          <button class="card-btn">Se detaljer</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
